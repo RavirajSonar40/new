@@ -605,93 +605,99 @@ const VolunteerManagementPage = () => {
                             Join Requests
                         </h2>
 
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 flex-wrap">
-                            {/* Search Input */}
-                            <div className="relative flex-grow sm:flex-grow-0">
-                                <input
-                                    type="text"
-                                    placeholder="Search this page..."
-                                    className="pl-10 pr-4 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-56"
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                />
-                                <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-tSecondary" />
-                            </div>
-
-                            {/* Month Filter */}
-                            <div className="relative flex-grow sm:flex-grow-0">
-                                <select
-                                    value={filterMonth}
-                                    onChange={(e) => {
-                                        setFilterMonth(e.target.value);
-                                        setCurrentPage(1); // Reset to page 1 when filter changes
-                                    }}
-                                    className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-auto appearance-none"
-                                >
-                                    <option value="">All Months</option>
-                                    {monthOptions.map(opt => (
-                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                    ))}
-                                </select>
-                                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                    <ChevronDown className="w-4 h-4 text-tSecondary" />
+                        <div className="flex flex-col gap-4 w-full md:w-auto md:flex-1">
+                            {/* Top row of filters */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {/* Search Input */}
+                                <div className="relative">
+                                    <input
+                                        type="text"
+                                        placeholder="Search this page..."
+                                        className="pl-10 pr-4 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full"
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                    />
+                                    <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-tSecondary" />
                                 </div>
-                            </div>
-                            
-                            {/* Division Filter */}
-                            <div className="relative flex-grow sm:flex-grow-0">
-                                <select
-                                    id="division-filter"
-                                    value={selectedDivisionFilter}
-                                    onChange={handleDivisionFilterChange}
-                                    className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-auto appearance-none"
-                                >
-                                    {divisions.map(div => (
-                                        <option key={div.value} value={div.value} className="bg-primary hover:bg-hovPrimary">
-                                            {div.label}
-                                        </option>
-                                    ))}
-                                </select>
-                                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                    <ChevronDown className="w-4 h-4 text-tSecondary" />
-                                </div>
-                            </div>
 
-                            {/* Court Case Filter */}
-                            <div className="relative flex-grow sm:flex-grow-0">
-                                <select
-                                    value={courtCaseFilter}
-                                    onChange={(e) => {
-                                        setCourtCaseFilter(e.target.value);
-                                        setCurrentPage(1); // Reset to page 1 when filter changes
-                                    }}
-                                    className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-auto appearance-none"
-                                >
-                                    <option value="">All Applications</option>
-                                    <option value="yes">With Court Cases</option>
-                                    <option value="no">No Court Cases</option>
-                                </select>
-                                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                    <ChevronDown className="w-4 h-4 text-tSecondary" />
-                                </div>
-                            </div>
-
-                            {/* Status Tabs */}
-                            <div className="inline-flex rounded-md shadow-sm" role="group">
-                                {["all", "pending", "approved", "rejected"].map((tab) => (
-                                    <button
-                                        key={tab}
-                                        type="button"
-                                        onClick={() => { setActiveTab(tab); setCurrentPage(1); }} // Reset to page 1 on tab change
-                                        className={`px-3 py-2 text-sm font-medium transition-colors duration-150 ${activeTab === tab
-                                                ? "bg-secondary text-white"
-                                                : "bg-primary text-tBase hover:bg-hovPrimary"
-                                            } ${tab === "all" ? "rounded-l-lg" : ""} ${tab === "rejected" ? "rounded-r-lg" : ""
-                                            } border border-borderPrimary focus:z-10 focus:ring-2 focus:ring-secondary focus:outline-none`}
+                                {/* Month Filter */}
+                                <div className="relative">
+                                    <select
+                                        value={filterMonth}
+                                        onChange={(e) => {
+                                            setFilterMonth(e.target.value);
+                                            setCurrentPage(1);
+                                        }}
+                                        className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full appearance-none"
                                     >
-                                        {tab.charAt(0).toUpperCase() + tab.slice(1)}
-                                    </button>
-                                ))}
+                                        <option value="">All Months</option>
+                                        {monthOptions.map(opt => (
+                                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                        ))}
+                                    </select>
+                                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <ChevronDown className="w-4 h-4 text-tSecondary" />
+                                    </div>
+                                </div>
+                                
+                                {/* Division Filter */}
+                                <div className="relative">
+                                    <select
+                                        id="division-filter"
+                                        value={selectedDivisionFilter}
+                                        onChange={handleDivisionFilterChange}
+                                        className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full appearance-none"
+                                    >
+                                        {divisions.map(div => (
+                                            <option key={div.value} value={div.value} className="bg-primary hover:bg-hovPrimary">
+                                                {div.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <ChevronDown className="w-4 h-4 text-tSecondary" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Bottom row of filters */}
+                            <div className="flex flex-col sm:flex-row gap-4 justify-start sm:justify-end items-center">
+                                {/* Court Case Filter */}
+                                <div className="relative w-full sm:w-auto">
+                                    <select
+                                        value={courtCaseFilter}
+                                        onChange={(e) => {
+                                            setCourtCaseFilter(e.target.value);
+                                            setCurrentPage(1);
+                                        }}
+                                        className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-auto appearance-none"
+                                    >
+                                        <option value="">All Applications</option>
+                                        <option value="yes">With Court Cases</option>
+                                        <option value="no">No Court Cases</option>
+                                    </select>
+                                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <ChevronDown className="w-4 h-4 text-tSecondary" />
+                                    </div>
+                                </div>
+
+                                {/* Status Tabs */}
+                                <div className="inline-flex rounded-md shadow-sm w-full sm:w-auto" role="group">
+                                    {["all", "pending", "approved", "rejected"].map((tab) => (
+                                        <button
+                                            key={tab}
+                                            type="button"
+                                            onClick={() => { setActiveTab(tab); setCurrentPage(1); }}
+                                            className={`flex-1 sm:flex-grow-0 px-3 py-2 text-sm font-medium transition-colors duration-150 ${activeTab === tab
+                                                    ? "bg-secondary text-white"
+                                                    : "bg-primary text-tBase hover:bg-hovPrimary"
+                                                } ${tab === "all" ? "rounded-l-lg" : ""} ${tab === "rejected" ? "rounded-r-lg" : ""
+                                                } border border-borderPrimary focus:z-10 focus:ring-2 focus:ring-secondary focus:outline-none`}
+                                        >
+                                            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>
