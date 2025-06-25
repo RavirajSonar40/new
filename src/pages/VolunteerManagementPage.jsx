@@ -162,6 +162,9 @@ const VolunteerManagementPage = () => {
     // --- Division Filter State ---
     const [selectedDivisionFilter, setSelectedDivisionFilter] = useState("");
 
+    // --- Court Case Filter State ---
+    const [courtCaseFilter, setCourtCaseFilter] = useState("");
+
     const handleDivisionFilterChange = (e) => {
         setSelectedDivisionFilter(e.target.value);
     };
@@ -182,7 +185,7 @@ const VolunteerManagementPage = () => {
         fetchJoinRequests(currentPage, activeTab === 'all' ? '' : activeTab, filterMonth, debouncedSearch);
         fetchRequestStats();
         // eslint-disable-next-line
-    }, [currentPage, activeTab, filterMonth, selectedDivisionFilter, searchTerm]);
+    }, [currentPage, activeTab, filterMonth, selectedDivisionFilter, searchTerm, courtCaseFilter]);
 
     const fetchQueryDetails = async (id) => {
         try {
@@ -234,6 +237,10 @@ const VolunteerManagementPage = () => {
             }
             if (searchTerm && searchTerm.trim() !== '') {
                 params.search = searchTerm.trim();
+            }
+            // Add court case filter
+            if (courtCaseFilter) {
+                params.hasCourtCase = courtCaseFilter === 'yes';
             }
             const response = await axios.get(`${API_BASE_URL}/applications`, { params });
             setJoinRequests(response.data.data || []);
@@ -400,6 +407,9 @@ const VolunteerManagementPage = () => {
                     "WhatsApp Name": req.user_name,
                     "WhatsApp ID": req.user_id,
                     "Division": req.division,
+                    "Profession": req.profession || "N/A", // Include profession field
+                    "Has Court Case": req.has_court_case ? "Yes" : "No", // Include court case status
+                    "Court Case Details": req.has_court_case ? (req.court_case_description || "No details provided") : "N/A", // Include court case details
                     "Motivation": req.motivation,
                     "Address": req.address,
                     "Phone": req.phone,
@@ -647,6 +657,25 @@ const VolunteerManagementPage = () => {
                                 </div>
                             </div>
 
+                            {/* Court Case Filter */}
+                            <div className="relative flex-grow sm:flex-grow-0">
+                                <select
+                                    value={courtCaseFilter}
+                                    onChange={(e) => {
+                                        setCourtCaseFilter(e.target.value);
+                                        setCurrentPage(1); // Reset to page 1 when filter changes
+                                    }}
+                                    className="pl-4 pr-8 py-2 bg-primary rounded-md border border-borderPrimary text-tBase focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-auto appearance-none"
+                                >
+                                    <option value="">All Applications</option>
+                                    <option value="yes">With Court Cases</option>
+                                    <option value="no">No Court Cases</option>
+                                </select>
+                                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                    <ChevronDown className="w-4 h-4 text-tSecondary" />
+                                </div>
+                            </div>
+
                             {/* Status Tabs */}
                             <div className="inline-flex rounded-md shadow-sm" role="group">
                                 {["all", "pending", "approved", "rejected"].map((tab) => (
@@ -758,8 +787,17 @@ const VolunteerManagementPage = () => {
                                                             </span>
                                                         </div>
                                                         <div className="ml-3">
-                                                            <div className="text-sm font-medium text-tBase">
+                                                            <div className="text-sm font-medium text-tBase flex items-center">
                                                                 {request.full_name || request.user_name || "Unknown"}
+                                                                {/* Show a small indicator if the person has a court case */}
+                                                                {request.has_court_case && (
+                                                                    <span 
+                                                                        className="ml-2 px-1.5 py-0.5 text-xs rounded-sm bg-red-800 text-red-100" 
+                                                                        title="Has court case history"
+                                                                    >
+                                                                        ⚠️
+                                                                    </span>
+                                                                )}
                                                             </div>
                                                             <div className="text-xs text-tSecondary truncate max-w-[140px]">
                                                                 {request.user_id?.replace("whatsapp:", "")}
@@ -925,6 +963,29 @@ const VolunteerManagementPage = () => {
                                             <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Applied At:</h3>
                                             <p className="text-gray-200">{formatDate(detailsData.applied_at)}</p>
                                         </div>
+                                        {/* Profession field - display only if available */}
+                                        {detailsData.profession && (
+                                            <div>
+                                                <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Profession:</h3>
+                                                <p className="text-gray-200">{detailsData.profession}</p>
+                                            </div>
+                                        )}
+                                        {/* Court Case field - display only if available */}
+                                        {detailsData.has_court_case !== undefined && (
+                                            <div>
+                                                <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Court Case:</h3>
+                                                <p className="text-gray-200">
+                                                    {detailsData.has_court_case ? "Yes" : "No"}
+                                                </p>
+                                            </div>
+                                        )}
+                                        {/* Show court case description only if has_court_case is true */}
+                                        {detailsData.has_court_case === true && detailsData.court_case_description && (
+                                            <div className="sm:col-span-2">
+                                                <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Court Case Details:</h3>
+                                                <p className="text-gray-200 whitespace-pre-wrap">{detailsData.court_case_description}</p>
+                                            </div>
+                                        )}
                                         <div className="sm:col-span-2">
                                             <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Address:</h3>
                                             <p className="text-gray-200 whitespace-pre-wrap">{detailsData.address}</p>
