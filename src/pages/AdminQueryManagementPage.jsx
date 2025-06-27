@@ -1454,7 +1454,8 @@ const AdminQueryManagementPage = () => {
             >
               <div className="flex justify-between items-start">
                 <h2 className="text-xl font-semibold text-tBase">
-                  {detailsData.query_type} Report {detailsData.divisionName || 'N/A'}
+                  {detailsData.query_type} Report ({detailsData.divisionName || 'N/A'} Traffic Division)
+
                 </h2>
     
                 <button
