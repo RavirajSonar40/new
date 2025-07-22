@@ -976,6 +976,13 @@ const VolunteerManagementPage = () => {
                                                 <p className="text-gray-200">{detailsData.profession}</p>
                                             </div>
                                         )}
+                                        {/* Date of Birth field - display only if available */}
+                                        {detailsData.date_of_birth && (
+                                            <div>
+                                                <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Date of Birth:</h3>
+                                                <p className="text-gray-200">{new Date(detailsData.date_of_birth).toLocaleDateString()}</p>
+                                            </div>
+                                        )}
                                         {/* Court Case field - display only if available */}
                                         {detailsData.has_court_case !== undefined && (
                                             <div>
