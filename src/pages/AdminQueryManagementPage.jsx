@@ -318,7 +318,7 @@ const AdminQueryManagementPage = () => {
   const fetchQueries = async () => {
     setLoading(true);
     try {      // Using consistent limit of 15 items per page across all management pages
-      let url = `${backendUrl}/api/queries?page=${currentPage}&limit=15&aggregate=${isAggregate}`;
+      let url = `${backendUrl}/api/queries?page=${currentPage}&limit=30&aggregate=${isAggregate}`;
 
       // Add search term if provided
       if (searchTerm) {

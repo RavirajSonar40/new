@@ -33,7 +33,7 @@ const UserManagementPage = () => {
   const fetchOfficerData = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/users/current-officer/?page=${currentPage}&limit=15`
+        `${API_BASE_URL}/users/current-officer/?page=${currentPage}&limit=30`
       );      setQueries(response.data.officers);
       // Check if response.data.total exists, otherwise use the officers array length
       const total = response.data.total || response.data.officers.length;
@@ -50,7 +50,7 @@ const UserManagementPage = () => {
   const filterQueries = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/users/filter-officers?searchTerm=${searchTerm}&status=${selectedUserType}&page=${currentPage}&limit=15`
+        `${API_BASE_URL}/users/filter-officers?searchTerm=${searchTerm}&status=${selectedUserType}&page=${currentPage}&limit=30`
       );      if (response.data.success) {
         setQueries(response.data.officers);
         // Check if response.data.total exists, otherwise use the officers array length
