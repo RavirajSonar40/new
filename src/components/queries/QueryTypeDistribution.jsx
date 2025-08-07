@@ -38,6 +38,7 @@ const QueryTypeDistribution = ({ stats, division_admin=true, loading=false }) =>
     { name: "Irregularity", value: stats?.irregularity || 0 },
     { name: "Illegal Parking", value: stats?.illegalParking || 0 },
     { name: "Traffic Signal Issue", value: stats?.trafficsignalissue || 0 },
+    { name: "Heavy Vehicle Violation", value: stats?.heavyVehicleViolation || 0 },
   ];
 
   if(!division_admin){

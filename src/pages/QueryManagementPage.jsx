@@ -88,6 +88,7 @@ const QueryManagementPage = () => {
       illegalParking: 0,
       suggestion: 0,
       trafficsignalissue: 0,
+      heavyVehicleViolation: 0,
     },
     total: 0,
   });
@@ -101,6 +102,7 @@ const QueryManagementPage = () => {
       illegalParking: 0,
       suggestion: 0,
       trafficsignalissue: 0,
+      heavyVehicleViolation: 0,
     },
     total: 0,
   });
@@ -308,6 +310,7 @@ const QueryManagementPage = () => {
       illegalParking: 0,
       suggestion: 0,
       trafficsignalissue: 0,
+      heavyVehicleViolation: 0,
     };
   
     // Count query types and log them for debugging
@@ -334,6 +337,7 @@ const QueryManagementPage = () => {
       else if (query.query_type === "Illegal Parking") byType.illegalParking++;
       else if (query.query_type === "Suggestion") byType.suggestion++;
       else if (query.query_type === "Traffic Signal Issue") byType.trafficsignalissue++;
+      else if (query.query_type === "Heavy Vehicle Violation") byType.heavyVehicleViolation++;
     });
   
     // Log the count of each type for debugging
@@ -912,6 +916,12 @@ const QueryManagementPage = () => {
                     value="Traffic Signal Issue"
                   >
                     Traffic Signal Issue
+                  </option>
+                  <option
+                    className="bg-primary hover:bg-hovPrimary"
+                    value="Heavy Vehicle Violation"
+                  >
+                    Heavy Vehicle Violation
                   </option>
                 </select>
 
