@@ -54,6 +54,7 @@ const AdminOverviewPage = () => {
       illegalParking: 0,
       suggestion: 0,
       trafficsignalissue: 0,
+      heavyVehicleViolation: 0,
     },
     total: 0,
   });
@@ -150,6 +151,7 @@ const AdminOverviewPage = () => {
         illegalParking: queryTypesData.find(item => item.name === "Illegal Parking")?.value || 0,
         suggestion: queryTypesData.find(item => item.name === "Suggestion")?.value || 0,
         trafficsignalissue: queryTypesData.find(item => item.name === "Traffic Signal Issue")?.value || 0,
+        heavyVehicleViolation: queryTypesData.find(item => item.name === "Heavy Vehicle Violation")?.value || 0,
       },
       total: dashboardData.totalQueries || 0,
     });
