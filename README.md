@@ -1,4 +1,4 @@
-<h1 align="center">TrafficBuddy Admin Dashboard</h1>
+<h1 align="center">TrafficBuddy Admin Dashboard.</h1>
 
 ```shell
 npm install
