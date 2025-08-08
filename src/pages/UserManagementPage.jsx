@@ -13,6 +13,19 @@ const backendUrl = import.meta.env.VITE_Backend_URL || "http://localhost:3000";
 // API ENDPOINT = http://localhost:3000/api/users/current-officer/
 
 const UserManagementPage = () => {
+  // Get user data with error handling  
+  const getUserData = () => {
+    try {
+      const stored = localStorage.getItem("userData");
+      return stored ? JSON.parse(stored) : null;
+    } catch (error) {
+      console.error("Error parsing userData from localStorage:", error);
+      return null;
+    }
+  };
+
+  const userData = getUserData();
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [viewDetailsId, setViewDetailsId] = useState(null);

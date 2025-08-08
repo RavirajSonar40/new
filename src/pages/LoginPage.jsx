@@ -37,7 +37,15 @@ const LoginPage = ({ setter }) => {
         // Set local state via setter prop
         setter(true, username);
 
-        // Store login state in localStorage
+        // Store complete user data in localStorage
+        const userData = {
+          username: username,
+          role: response.role,
+          divisionId: response.division?.id || null,
+          divisionName: response.division?.name || null,
+        };
+
+        localStorage.setItem("userData", JSON.stringify(userData));
         localStorage.setItem("username", username);
         localStorage.setItem("userRole", response.role);
 

@@ -10,11 +10,21 @@ import TwoValueRadialChart from "../components/overview/TwoValueRadialChart";
 import StatCard from "../components/common/StatCard";
 import { FileSearch2 } from "lucide-react";
 
-const userData = JSON.parse(localStorage.getItem("userData"));
-
 const backendUrl = import.meta.env.VITE_Backend_URL || "http://localhost:3000";
 
 const OverviewPage = () => {
+  // Get user data with error handling
+  const getUserData = () => {
+    try {
+      const stored = localStorage.getItem("userData");
+      return stored ? JSON.parse(stored) : null;
+    } catch (error) {
+      console.error("Error parsing userData from localStorage:", error);
+      return null;
+    }
+  };
+
+  const userData = getUserData();
 
   const [dashboardData, setDashboardData] = useState({
     queriesPerDay: [],
@@ -37,8 +47,7 @@ const OverviewPage = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        if(userData && userData.role == "division_admin")
-        {
+        if (userData && userData.role === "division_admin" && userData.divisionId) {
           setLoading(true);
           const [summaryRes, activityRes] = await Promise.all([
             axios.get(`${backendUrl}/api/dashboard/summary?division=${userData.divisionId}`),
@@ -47,15 +56,15 @@ const OverviewPage = () => {
           setDashboardData(summaryRes.data.data);
           setRecentActivity(activityRes.data.data);
           setError(null);
-        }else{
+        } else {
           setLoading(true);
           const [summaryRes, activityRes] = await Promise.all([
             axios.get(`${backendUrl}/api/dashboard/summary`),
             axios.get(`${backendUrl}/api/dashboard/recent-activity`),
           ]);
-            setDashboardData(summaryRes.data.data);
-            setRecentActivity(activityRes.data.data);
-            setError(null);
+          setDashboardData(summaryRes.data.data);
+          setRecentActivity(activityRes.data.data);
+          setError(null);
         }
       } catch (err) {
         console.error("Error fetching dashboard data:", err);
@@ -66,7 +75,7 @@ const OverviewPage = () => {
     };
 
     fetchDashboardData();
-  }, [backendUrl]);
+  }, [backendUrl, userData?.divisionId]); // Add userData.divisionId as dependency
 
   // Transform query types data for pie chart
   const queryTypesData = dashboardData.queryTypes.map((item) => ({

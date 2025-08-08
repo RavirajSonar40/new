@@ -19,11 +19,43 @@ import HorizontalBarChart from "../components/adminOverview/HorizontalBarChart";
 
 import DivisionNames from "../utils/DivisionNames";
 
-const userData = JSON.parse(localStorage.getItem("userData"));
-
 const backendUrl = import.meta.env.VITE_Backend_URL || "http://localhost:3000";
 
 const AdminOverviewPage = () => {
+  // Get user data with fallback
+  const getUserData = () => {
+    try {
+      const stored = localStorage.getItem("userData");
+      if (stored) {
+        return JSON.parse(stored);
+      }
+      
+      // Fallback: create userData from individual localStorage items
+      const username = localStorage.getItem("username");
+      const userRole = localStorage.getItem("userRole");
+      const divisionId = localStorage.getItem("divisionId");
+      const divisionName = localStorage.getItem("divisionName");
+      
+      if (username && userRole) {
+        const fallbackData = {
+          username,
+          role: userRole,
+          divisionId: divisionId || null,
+          divisionName: divisionName || null
+        };
+        // Store the constructed userData for future use
+        localStorage.setItem("userData", JSON.stringify(fallbackData));
+        return fallbackData;
+      }
+      
+      return null;
+    } catch (error) {
+      console.error("Error parsing userData from localStorage:", error);
+      return null;
+    }
+  };
+
+  const userData = getUserData();
 
   const [dashboardData, setDashboardData] = useState({
     queriesPerDay: [],
@@ -70,7 +102,8 @@ const AdminOverviewPage = () => {
         const dashboardPromises = [];
         let allRecentActivities = [];
 
-        if (userData && userData.role === "division_admin") {
+        // Check if user is division admin and has divisionId
+        if (userData && userData.role === "division_admin" && userData.divisionId) {
           dashboardPromises.push(
             axios.get(
               `${backendUrl}/api/dashboard/summary?division=${userData.divisionId}`
@@ -88,6 +121,7 @@ const AdminOverviewPage = () => {
             page += 1;
           }
         } else {
+          // For main admin or when userData is not available, fetch all data
           dashboardPromises.push(
             axios.get(`${backendUrl}/api/dashboard/summary`)
           );
@@ -107,11 +141,10 @@ const AdminOverviewPage = () => {
         const [summaryRes] = await Promise.all(dashboardPromises);
 
         setDashboardData(summaryRes.data.data || {});
-      
         setRecentActivity(allRecentActivities);
         
         if (allRecentActivities.length > 0) {
-          //console.log("Sample recent activity:", allRecentActivities[0]);
+          console.log("Sample recent activity:", allRecentActivities[0]);
         }
         setError(null);
       } catch (err) {
@@ -123,7 +156,7 @@ const AdminOverviewPage = () => {
     };
 
     fetchData();
-  }, [backendUrl]);
+  }, [backendUrl, userData?.divisionId]); // Add userData.divisionId as dependency
 
 
   useEffect(() => {
