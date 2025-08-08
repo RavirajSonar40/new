@@ -307,7 +307,7 @@ const VolunteerManagementPage = () => {
             toast.error("Please enter your name to approve the request");
             return;
         }
-        updateRequestStatus(currentRequestId, "Approved", approverName, `Join request approved by ${approverName}. Welcome to Traffic Buddy team!`);
+        updateRequestStatus(currentRequestId, "Approved", approverName, `Welcome to Traffic Buddy team!`);
         setShowApproverInput(false);
         setApproverName("");
         setCurrentRequestId(null);
