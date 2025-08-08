@@ -24,7 +24,7 @@ const UserManagementPage = () => {
     }
   };
 
-  const userData = getUserData();
+  const storedUserData = getUserData();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
