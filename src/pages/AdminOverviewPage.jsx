@@ -113,11 +113,11 @@ const AdminOverviewPage = () => {
           let hasMore = true;
           while (hasMore) {
             const activityRes = await axios.get(
-              `${backendUrl}/api/dashboard/recent-activity?division=${userData.divisionId}&limit=1000&page=${page}`
+              `${backendUrl}/api/dashboard/recent-activity?division=${userData.divisionId}&limit=2000&page=${page}`
             );
             const activities = activityRes.data.data || [];
             allRecentActivities = [...allRecentActivities, ...activities];
-            hasMore = activities.length === 1000;
+            hasMore = activities.length === 2000;
             page += 1;
           }
         } else {
@@ -129,11 +129,11 @@ const AdminOverviewPage = () => {
           let hasMore = true;
           while (hasMore) {
             const activityRes = await axios.get(
-              `${backendUrl}/api/dashboard/recent-activity?limit=1000&page=${page}`
+              `${backendUrl}/api/dashboard/recent-activity?limit=2000&page=${page}`
             );
             const activities = activityRes.data.data || [];
             allRecentActivities = [...allRecentActivities, ...activities];
-            hasMore = activities.length === 1000;
+            hasMore = activities.length === 2000;
             page += 1;
           }
         }
@@ -450,7 +450,7 @@ const AdminOverviewPage = () => {
 
       const timeToResolve =
         (new Date(resolutionTime) - new Date(activity.timestamp)) /
-        (1000 * 60 * 60);
+        (2000 * 60 * 60);
       if (timeToResolve < 0) return acc;
 
       if (!acc[divisionName]) {
